@@ -3,50 +3,88 @@ let computerScore = 0;
 let drawScore = 0;
 
 const getComputerChoice = () => {
-  return ['rock','paper','scissor'][Math.floor(Math.random() * 3)];
-}
-
-const getHumanChoice = () => {
-  return prompt(`Human: ${humanScore}  Computer: ${computerScore}  Draw: ${drawScore}` + '\nRock, Paper, Scissor:').toLowerCase();
+  const computerMove = ['rock','paper','scissor'][Math.floor(Math.random() * 3)];
+  const moveIcon = {rock: '&#9994;', paper: '&#128400;', scissor:'&#9996;'};
+  return [computerMove, moveIcon[computerMove]];
 }
 
 const playRound = (humanChoice, computerChoice) => {
   const winCondition = {rock: 'paper', scissor: 'rock', paper: 'scissor'};
-
-  console.log(`Human choice: ${humanChoice}  Computer choice: ${computerChoice}`);
-
+  let roundText = '';
   if(humanChoice === computerChoice) {
     drawScore++;
-    console.log("draw!");
+    roundText = "IT'S A DRAW!"
   } else if(humanChoice === winCondition[computerChoice]) {
-    humanScore++; 
-    console.log("human score!");
+    humanScore++;
+    roundText = "YOU WIN!"
   } else {
     computerScore++;
-    console.log("computer score!");
-  }
-}
-
-const decideWinner = () => {
-  let outputText = null;
-  if(humanScore > computerScore) {
-    outputText = "Congratulations! You Wins!";
-  } else if (humanScore < computerScore) {
-    outputText = "Better Luck Next Time! Computer Wins!"
-  } else {
-    outputText = "It's a Draw!"
+    roundText = "YOU LOSE!"
   }
 
-  outputText = outputText + `\nHuman: ${humanScore}  Computer: ${computerScore}  Draw: ${drawScore}`;
+  updateScore();
 
-  console.log(outputText);
-  return outputText;
+  return roundText;
 }
 
-let i = 0;
-while(i < 5) {
-  playRound(getHumanChoice(), getComputerChoice());
-  i++;
+const updateScore = () => {
+  const scorePlayerEl = document.getElementById('score-player');
+  const scoreComputerEl = document.getElementById('score-computer');
+  const scoreDrawEl = document.getElementById('score-draw');
+
+  scorePlayerEl.textContent = humanScore;
+  scoreComputerEl.textContent = computerScore;
+  scoreDrawEl.textContent = drawScore;
 }
 
-alert(decideWinner());
+window.addEventListener('load', function() {
+  const btnRPS = document.querySelectorAll('.btn-rps');
+
+  btnRPS.forEach(btn => {
+    btn.style.cssText = 'transition: transform 0.5s ease-in-out;';
+    btn.addEventListener('click', e => {
+      const isNewGame = e.currentTarget.parentNode.parentNode.getAttribute('aria-selected') === 'false';
+      
+      if(isNewGame) {
+        e.currentTarget.setAttribute('aria-selected', true);
+        e.currentTarget.parentNode.parentNode.setAttribute('aria-selected', true);
+        const playerMove = e.currentTarget.dataset['playerMove'];
+        const computerMoveEl = this.document.getElementById('computer-move');
+
+        let cdInteger = 2;
+        const cdInterval = this.setInterval(() => {
+          computerMoveEl.textContent = cdInteger;
+          cdInteger--;
+
+          if(cdInteger === -1) {
+            this.clearInterval(cdInterval)
+            const [computerMove, moveIcon] = getComputerChoice();
+            computerMoveEl.innerHTML = moveIcon;
+            computerMoveEl.classList.add(`icon-${computerMove}`);
+
+            const initiateRound = playRound(playerMove, computerMove);
+            const resultTextEl = document.querySelector('.result-text');
+            resultTextEl.textContent = initiateRound;
+
+          };
+        }, 1000)
+      } 
+    })
+  })
+});
+
+const btnPlayAgainEl = document.querySelector('.btn-play-again');
+
+btnPlayAgainEl.addEventListener('click', () => {
+  const getAriaSelected = document.querySelectorAll('[aria-selected="true"]');
+  const computerMoveEl = document.getElementById('computer-move');
+
+  computerMoveEl.textContent = 3;
+  computerMoveEl.classList.remove('icon-rock');
+  computerMoveEl.classList.remove('icon-paper');
+  computerMoveEl.classList.remove('icon-scissor');
+
+  getAriaSelected.forEach(elem => {
+    elem.setAttribute('aria-selected', 'false');
+  })
+})

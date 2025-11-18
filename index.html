@@ -4,7 +4,83 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>RPS Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
     <script type="module" src="./index.js"></script>
   </head>
-  <body></body>
+  <body>
+    <header>
+      <h1>Rock Paper Scissor</h1>
+      <section class="score">
+        <div class="score-container">
+          <span>PLAYER</span>
+          <span id="score-player" class="score-value">0</span>
+        </div>
+        <div class="score-container">
+          <span>COMPUTER</span>
+          <span id="score-computer" class="score-value">0</span>
+        </div>
+        <div class="score-container">
+          <span>DRAW</span>
+          <span id="score-draw" class="score-value">0</span>
+        </div>
+      </section>
+    </header>
+    <main>
+      <!-- Background darkblue Triangle(reverse) -->
+      <div class="bg-triangle"><div class="triangle-reverse"></div></div>
+
+      <div class="play-area" aria-selected="false">
+        <section class="player">
+          <span class="label-team">Player:</span>
+          <button
+            class="btn-rps"
+            data-player-move="paper"
+            type="button"
+            aria-selected="false"
+          >
+            <i class="icon-rps icon-paper">&#128400;</i>
+          </button>
+          <button
+            class="btn-rps"
+            data-player-move="rock"
+            type="button"
+            aria-selected="false"
+          >
+            <i class="icon-rps icon-rock">&#9994;</i>
+          </button>
+          <button
+            class="btn-rps"
+            data-player-move="scissor"
+            type="button"
+            aria-selected="false"
+          >
+            <i class="icon-rps icon-scissor">&#9996;</i>
+          </button>
+        </section>
+
+        <section class="result">
+          <span class="result-text">YOU WIN</span>
+          <button class="btn-play-again" type="button">Play Again</button>
+        </section>
+
+        <section class="computer">
+          <span class="label-team">Computer:</span>
+          <button
+            class="btn-rps"
+            data-player-move="rock"
+            type="button"
+            aria-selected="false"
+          >
+            <i id="computer-move" class="icon-rps">3</i>
+          </button>
+        </section>
+      </div>
+    </main>
+  </body>
 </html>

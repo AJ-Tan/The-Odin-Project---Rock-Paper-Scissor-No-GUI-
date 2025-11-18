@@ -1,0 +1,262 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: rgb(17, 17, 46);
+}
+
+i {
+  font-style: normal;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  background-color: var(--color-bg);
+  color: white;
+
+  font-family: Roboto, 'Verdana', sans-serif;
+  font-size: 1.25rem;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  
+  border: 2px solid rgb(88, 88, 88);
+  border-radius: 1rem;
+  margin-block: 2rem;
+  margin-inline: auto;
+  padding: 2rem;
+
+  max-width: 60rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  word-spacing: 9999rem;
+  line-height: 0.9;
+}
+
+/* Header - Score */
+.score {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.score-container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  border-radius: 1rem;
+  padding: 0.5rem;
+  width: 8rem;
+  
+  background-color: rgb(230, 230, 230);
+  color: var(--color-bg);
+}
+
+.score-value {
+  
+  font-size: 3.5rem;
+  font-weight: 900;
+}
+
+/* Main */
+main {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.bg-triangle {
+  height: 5rem;
+  width: 100%;
+  max-width: 6.25rem;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(5.5);
+}
+
+.triangle-reverse {
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+  height: 100%;
+  width: 100%;
+  background-color: rgb(2, 0, 37);
+  position: relative;
+
+  &::after {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0.3125rem;
+    left: 0.625rem;
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+    height: 4rem;
+    width: 5rem;
+    background-color: var(--color-bg);
+  }
+}
+
+.play-area {
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  & > * {
+    flex: 1;
+  }
+}
+
+.player, .result, .computer {
+  display: flex;
+  flex-direction: column;
+}
+
+.player, .computer, .result {
+  align-items: center;
+  justify-content: center;
+}
+
+.result, .computer, .label-team  {
+  visibility: hidden;
+}
+
+.computer .btn-rps {
+  transform: translate(0%, 0%) scale(1.75);
+}
+
+.player {
+  transform: translateX(35%);
+}
+
+.computer {
+  transform: translateX(-35%);
+}
+
+.label-team {
+  font-weight: 700;
+  text-transform: uppercase;
+  transform: translateY(-800%);
+}
+
+.result {
+  gap: 0.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.result-text {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.btn-play-again {
+  border: none;
+  border-radius: 0.5rem;
+  padding: 1.5rem 5rem;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  background-color: rgb(255, 255, 255);
+  color: var(--color-bg);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.btn-rps {
+  position: absolute;
+  z-index: 1;
+  border: 1.25rem solid rgb(233, 233, 233);
+  border-radius: 100%;
+  padding: 1.75rem;
+
+  width: 175px;
+  height: 175px;
+
+  background-color: rgb(233, 233, 233);
+
+  z-index: 1;
+  cursor: pointer;
+}
+
+.btn-rps:has(.icon-paper) {
+  border-color: rgb(0, 0, 194);
+  box-shadow: 0px 7.5px 0px 0px rgb(0, 0, 121);
+}
+
+.player .btn-rps:has(.icon-paper) {
+  transform: translate(5%, -110%);
+}
+
+.btn-rps:has(.icon-scissor) {
+  border-color: rgb(221, 169, 0);
+  box-shadow: 0px 7.5px 0px 0px rgb(168, 129, 0);
+}
+
+.player .btn-rps:has(.icon-scissor) {
+  transform: translate(270%, -110%);
+}
+
+.btn-rps:has(.icon-rock) {
+  border-color: rgb(226, 64, 0);
+  box-shadow: 0px 7.5px 0px 0px rgb(151, 43, 0);
+}
+
+.player .btn-rps:has(.icon-rock) {
+  transform: translate(135%, 100%);
+}
+
+.icon-rps {
+  font-size: 4rem;
+}
+
+
+.bg-triangle:has(~ .play-area[aria-selected='true']) {
+  visibility: hidden;
+}
+
+.play-area[aria-selected='true'] {
+  .btn-rps[aria-selected='true'] {
+    transform: translate(0%, 0%) scale(1.75);
+  }
+  
+  .player .btn-rps[aria-selected='false'] {
+    visibility: hidden;
+  }
+
+  .label-team, .result, .computer {
+    visibility: visible;
+  }
+
+  .player {
+    transform: translateX(0%);
+  }
+
+  .computer {
+    transform: translateX(0%);
+  }
+
+  .player, .computer {
+    transition: transform 0.5s ease-in-out 2.75s;
+  }
+
+  .result {
+    transition: visibility 0s ease-in-out 3s;
+  }
+}
+
+
